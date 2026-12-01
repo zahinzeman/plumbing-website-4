@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlumbFix | Reliable local plumbers for every home</title>
+  <meta name="description" content="Licensed plumbers for leaks, clogs, water heaters and repipes. You get a flat price before we start and a 1 year warranty on every repair." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Host+Grotesk:wght@500;600&family=Instrument+Sans:wght@500&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pf-blue: #2078E8;
+      --pf-navy: #172A46;
+      --pf-ink: #111111;
+      --pf-ink-70: rgba(17, 17, 17, 0.70);
+      --pf-white: #FFFFFF;
+      --mc-forest: #061D13;
+      --mc-forest-2: #1A3127;
+      --mc-lime: #DFFFA3;
+      --mc-mint: #EDFDF6;
+      --mc-yellow: #FFDE26;
+      --mc-grey-bg: #F3F3F3;
+      --mc-body: #3E3E3E;
+      --mc-muted: #6F6F6F;
+      --mc-on-dark: #C2C2C2;
+      --mc-ink: #0B0B0B;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+    body { background: #fff; color: var(--mc-forest); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; }
+    img, video { display: block; max-width: 100%; }
+    .c1280 { max-width: 1280px; width: 100%; margin: 0 auto; }
+    .mc-display { font-family: 'Inter', sans-serif; font-variation-settings: "opsz" 32; letter-spacing: -0.02em; font-weight: 600; }
+    .tag { display: inline-block; background: var(--mc-grey-bg); color: var(--mc-forest); border-radius: 10px; padding: 6px 8px; font-size: 16px; line-height: 20.8px; font-weight: 500; letter-spacing: -0.48px; }
+    .tag.dark { background: var(--mc-forest-2); color: #F3F3F3; }
+
+    /* Nav */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 68px; transition: background-color .25s, box-shadow .25s; animation: navDrop .8s cubic-bezier(.22,1,.36,1) .1s both; }
+    .nav.white { background: #fff; box-shadow: 0 1px 0 rgba(17,17,17,.06); }
+    @keyframes navDrop { from { opacity: .001; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+    .nav-inner { max-width: 1300px; height: 100%; margin: 0 auto; padding: 12px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-links { display: flex; gap: 24px; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.16px; color: var(--pf-ink-70); }
+    .nav-links a:hover { color: var(--pf-ink); }
+    .pf-btn { display: inline-flex; align-items: center; gap: 12px; border-radius: 12px; font-family: 'Geist', sans-serif; font-weight: 500; transition: background-color .2s; }
+    .pf-btn-nav { background: var(--pf-blue); color: #fff; font-size: 14px; padding: 8px 8px 8px 16px; }
+    .pf-btn-nav:hover { background: var(--pf-navy); }
+    .pf-arrow-tile { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; transition: background-color .2s, color .2s; }
+    .hamburger { display: none; width: 40px; height: 40px; place-items: center; border-radius: 10px; }
+    .mobile-menu { display: none; background: #fff; border-top: 1px solid rgba(17,17,17,.08); padding: 12px 20px 20px; flex-direction: column; gap: 10px; box-shadow: 0 12px 24px rgba(0,0,0,.08); }
+    .mobile-menu.open { display: flex; }
+
+    /* Hero */
+    .hero { position: relative; height: 1218px; width: 100%; overflow: hidden; }
+    .hero-sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+    .hero-noise { position: absolute; inset: 0; opacity: .05; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .hero-van { position: absolute; left: 0; top: 562px; width: 100%; height: 656px; object-fit: cover; object-position: 50% 0%; pointer-events: none; }
+    .hero-content { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; padding: 160px 30px 0; text-align: center; display: flex; flex-direction: column; align-items: center; animation: heroRise .7s cubic-bezier(.44,0,.56,1) both; }
+    @keyframes heroRise { from { opacity: .001; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; background: var(--pf-navy); border-radius: 99px; padding: 4px 14px 4px 4px; color: #fff; font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500; }
+    .hero-chip { background: var(--pf-blue); border-radius: 99px; padding: 3px 10px; font-size: 14px; line-height: 1; }
+    .hero h1 { margin-top: 20px; max-width: 800px; font-family: 'Host Grotesk', sans-serif; font-size: 64px; line-height: 70.4px; font-weight: 500; letter-spacing: -1.28px; color: var(--pf-ink); }
+    .hero p { margin-top: 20px; max-width: 560px; font-family: 'Instrument Sans', sans-serif; font-size: 18px; line-height: 25.2px; font-weight: 500; letter-spacing: -0.18px; color: var(--pf-ink-70); }
+    .hero-btns { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .pf-btn-primary { background: var(--pf-blue); color: #fff; font-size: 16px; padding: 6px 6px 6px 14px; }
+    .pf-btn-primary:hover { background: var(--pf-navy); }
+    .pf-btn-primary .pf-arrow-tile { background: #fff; color: var(--pf-blue); }
+    .pf-btn-secondary { background: var(--pf-navy); color: #fff; font-size: 16px; padding: 6px 6px 6px 14px; }
+    .pf-btn-secondary:hover { background: var(--pf-blue); }
+    .pf-btn-secondary .pf-arrow-tile { background: var(--pf-blue); color: #fff; }
+    .pf-btn-secondary:hover .pf-arrow-tile { background: #fff; color: var(--pf-blue); }
+
+    /* MasterCare Buttons with Text-Roll Hover */
+    .mc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border-radius: 42px; padding: 12px 16px; font-size: 18px; font-weight: 500; line-height: 23.4px; }
+    .mc-btn.lime { background: var(--mc-lime); color: var(--mc-forest); }
+    .mc-btn.dark { background: var(--mc-forest-2); color: #fff; }
+    .mc-btn.yellow { background: var(--mc-yellow); color: var(--mc-forest); }
+    .roll-text { display: block; height: 27px; overflow: hidden; line-height: 27px; }
+    .roll-stack { display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.44,0,.56,1); }
+    .mc-btn:hover .roll-stack, .roll-link:hover .roll-stack { transform: translateY(-27px); }
+    .mc-circle { position: relative; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+    .mc-btn.lime .mc-circle { background: var(--mc-forest); color: var(--mc-lime); }
+    .mc-btn.dark .mc-circle, .roll-link.dark .mc-circle { background: var(--mc-lime); color: var(--mc-forest); }
+    .roll-link .mc-circle { background: var(--mc-forest); color: var(--mc-lime); }
+    .mc-circle svg { transition: transform .35s cubic-bezier(.44,0,.56,1); }
+    .mc-circle svg.clone { position: absolute; transform: translateX(-24px); }
+    .mc-btn:hover .mc-circle svg.orig, .roll-link:hover .mc-circle svg.orig { transform: translateX(24px); }
+    .mc-btn:hover .mc-circle svg.clone, .roll-link:hover .mc-circle svg.clone { transform: translateX(0); }
+    .roll-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+
+    /* Sections */
+    .sec { padding: 60px 30px; }
+    .h2-mc { font-size: 58px; line-height: 63.8px; color: var(--mc-forest); }
+    .marquee-wrap { margin-top: 30px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .marquee-track { display: flex; width: max-content; gap: 72px; align-items: center; animation: marquee 18s linear infinite; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .about-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: end; }
+    .about-grid img { width: 100%; border-radius: 16px; object-fit: cover; }
+
+    .wcu-grid { display: flex; gap: 70px; align-items: flex-start; }
+    .wcu-left { width: 605px; position: sticky; top: 20px; }
+    .wcu-right { width: 605px; }
+    .wcu-card { position: sticky; top: 20px; background: #fff; height: 274px; padding-left: 30px; border-bottom: 1px solid #E6E6E6; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wcu-card img.thumb { width: 302px; height: 216px; border-radius: 16px; object-fit: cover; flex-shrink: 0; }
+    .wcu-icon { width: 40px; height: 40px; border-radius: 6px; background: var(--mc-grey-bg); display: grid; place-items: center; }
+
+    .who-grid { display: flex; align-items: center; justify-content: space-between; gap: 70px; }
+    .video-box { position: relative; border-radius: 16px; overflow: hidden; background: #061D13; }
+    .play-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 42px; height: 42px; border-radius: 999px; background: var(--mc-forest); color: #fff; display: grid; place-items: center; transition: transform .2s; }
+    .play-btn:hover { transform: translate(-50%,-50%) scale(1.08); }
+
+    .services-sec { position: relative; padding: 60px 30px; overflow: hidden; }
+    .services-band { position: absolute; inset: auto 0 0 0; height: 342px; background: var(--mc-forest); }
+    .carousel-wrap { position: relative; margin-top: 48px; }
+    .carousel-viewport { overflow: hidden; }
+    .carousel-track { display: flex; gap: 24px; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+    .srv-card { width: 411px; height: 560px; flex-shrink: 0; background: #fff; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .srv-card img { width: 100%; height: 280px; object-fit: cover; transition: transform .4s; }
+    .srv-card:hover img { transform: scale(1.05); }
+    .car-arrow { position: absolute; top: 280px; transform: translateY(-50%); z-index: 10; width: 40px; height: 40px; border-radius: 999px; background: var(--mc-lime); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+    .car-arrow.prev { left: -20px; }
+    .car-arrow.next { right: -20px; }
+
+    .benefits-sec { background: var(--mc-forest); padding: 60px 30px 120px; color: #fff; }
+    .ben-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 80px; }
+    .ben-circle { width: 76px; height: 76px; border-radius: 999px; background: var(--mc-forest-2); display: grid; place-items: center; }
+    .ben-bottom { margin-top: 56px; padding-top: 56px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; gap: 60px; }
+    .ben-photos { position: relative; width: 571px; height: 558px; flex-shrink: 0; }
+    .ben-photos img { position: absolute; width: 371px; height: 388px; border-radius: 20px; object-fit: cover; }
+
+    .test-featured { margin-top: 48px; background: var(--mc-lime); border-radius: 20px; padding: 30px 20px; display: flex; gap: 36px; align-items: center; }
+    .test-small-grid { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .test-small { background: var(--mc-grey-bg); border-radius: 16px; padding: 24px; min-height: 249px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .team-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .team-photo { height: 336px; border-radius: 16px; overflow: hidden; }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .team-card:hover .team-photo img { transform: scale(1.04); }
+
+    .faq-list { max-width: 846px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: var(--mc-grey-bg); border-radius: 20px; padding: 24px; }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-size: 18px; line-height: 23.4px; font-weight: 500; color: var(--mc-forest); }
+    .faq-plus { width: 30px; height: 30px; border-radius: 999px; background: var(--mc-forest); color: #fff; display: grid; place-items: center; position: relative; flex-shrink: 0; }
+    .faq-plus span { position: absolute; background: #fff; border-radius: 2px; transition: transform .25s, opacity .25s; }
+    .faq-ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-item.open .faq-ans { grid-template-rows: 1fr; }
+    .faq-ans > div { overflow: hidden; }
+    .faq-item.open .faq-plus .v { transform: rotate(90deg); opacity: 0; }
+
+    .blog-sec { background: var(--mc-forest); padding: 120px 30px; color: #fff; }
+    .blog-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .blog-card-1 { position: relative; height: 486px; border-radius: 16px; overflow: hidden; display: block; }
+    .blog-card-1 img, .blog-card-2 img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .blog-card-1:hover img, .blog-card-2:hover img { transform: scale(1.05); }
+
+    .cta-band { background: var(--mc-mint); min-height: 510px; padding: 60px 30px; display: flex; align-items: center; justify-content: center; text-align: center; }
+
+    .footer { padding: 60px 73px 24px; background: #fff; }
+    .footer-top { max-width: 1294px; margin: 0 auto; display: grid; grid-template-columns: 320px 1fr; gap: 80px; }
+
+    /* Floating Widget */
+    .call-widget { position: fixed; bottom: 24px; right: 24px; z-index: 60; }
+    .cw-pill { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 211px; height: 54px; background: #fff; border-radius: 999px; border: 1px solid rgba(17,17,17,.1); box-shadow: 0 10px 28px rgba(17,17,17,.12); padding: 6px; transition: transform .2s, box-shadow .2s; }
+    .cw-pill:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(17,17,17,.18); }
+    .cw-pulse { position: absolute; inset: -12px; border-radius: 999px; background: var(--pf-blue); animation: cwPulse 1.8s ease-out infinite; pointer-events: none; }
+    @keyframes cwPulse { from { transform: scale(.6); opacity: .35; } to { transform: scale(1); opacity: 0; } }
+    .cw-close { position: absolute; left: -8px; top: -8px; width: 24px; height: 24px; border-radius: 999px; background: #fff; border: 1px solid rgba(17,17,17,.1); display: grid; place-items: center; z-index: 2; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(48px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 1199px) {
+      .h2-mc { font-size: 44px; line-height: 1.1; }
+      .wcu-grid, .who-grid, .ben-bottom, .test-featured, .footer-top { flex-direction: column; grid-template-columns: 1fr; }
+      .wcu-left, .wcu-right { width: 100%; position: static; }
+      .wcu-card { position: static; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .test-small-grid, .blog-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 48px; line-height: 1.1; }
+    }
+    @media (max-width: 809px) {
+      .nav-links, .nav-cta-desktop, .cw-close, .cw-desktop { display: none !important; }
+      .hamburger { display: grid; }
+      .sec { padding: 40px 20px; }
+      .h2-mc { font-size: 36px; line-height: 1.1; }
+      .hero { height: 820px; }
+      .hero-content { padding: 120px 20px 0; }
+      .hero h1 { font-size: 36px; line-height: 1.15; }
+      .hero p { font-size: 16px; }
+      .hero-van { top: auto; bottom: 0; height: 390px; width: 120%; left: -10%; }
+      .hero-btns, .hero-btns a { width: 100%; justify-content: space-between; }
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .wcu-card { flex-direction: column; height: auto; padding: 20px 0; align-items: flex-start; }
+      .wcu-card img.thumb { width: 100%; }
+      .ben-top { grid-template-columns: 1fr; gap: 36px; }
+      .ben-photos { transform: scale(.72); transform-origin: top left; height: 410px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footer { padding: 40px 20px 24px; }
+      .cw-pill { width: 56px; height: 56px; justify-content: center; background: var(--pf-blue); border: 0; }
+      .cw-mobile-icon { display: block !important; color: #fff; }
+      .srv-card { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .cw-pulse { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" aria-label="PlumbFix Home">
+        <img src="public/images/PviIQqeZCQk7PruYq6d23LutIUg.svg" alt="PlumbFix logo" width="150" height="31" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="pf-btn pf-btn-nav nav-cta-desktop">
+        <span>Contact us</span>
+        <span class="pf-arrow-tile" style="background:#fff;color:#2078E8;">→</span>
+      </a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="pf-btn pf-btn-nav" style="justify-content:space-between;">
+        <span>Contact us</span>
+        <span class="pf-arrow-tile" style="background:#fff;color:#2078E8;">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (PlumbFix) -->
+    <section class="hero" id="hero">
+      <img src="public/images/q0RWL7iXnp6qnwyIPUDoJOOVQ.png" alt="" class="hero-sky" />
+      <div class="hero-noise"></div>
+      <img src="public/images/bwRaWBZOOerhdM6wUPUD11eYDQ.webp" alt="PlumbFix van with smiling licensed plumber" class="hero-van" />
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-chip">24/7</span>
+          <span>Emergency plumbers on call</span>
+        </div>
+        <h1>Plumbing fixed today, done right the first time</h1>
+        <p>Licensed plumbers for leaks, clogs, water heaters and repipes. You get a flat price before we start and a 1 year warranty on every repair.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="pf-btn pf-btn-primary">
+            <span>Book a plumber</span>
+            <span class="pf-arrow-tile">→</span>
+          </a>
+          <a href="tel:+15550000000" class="pf-btn pf-btn-secondary">
+            <span>Call (555) 000-0000</span>
+            <span class="pf-arrow-tile">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logo Strip (MasterCare) -->
+    <section class="sec" style="padding-bottom:60px;">
+      <div class="c1280" style="text-align:center;">
+        <p style="font-size:20px;line-height:26px;font-weight:500;">Trusted Home Service Professionals</p>
+        <div class="marquee-wrap">
+          <div class="marquee-track">
+            <img src="public/images/mzO33jOGZ2kFTOb8RDrM7zYHIg.svg" alt="Partner 1" style="height:30px;" />
+            <img src="public/images/fLfFG04FyCuuwjOnSXhU9AfMuA.svg" alt="Partner 2" style="height:30px;" />
+            <img src="public/images/w6ur7mCbecnxjPpJRUSb4lTPpY.svg" alt="Partner 3" style="height:30px;" />
+            <img src="public/images/GFx5Z5si5o4nnsPwySbFwdB8.svg" alt="Partner 4" style="height:30px;" />
+            <img src="public/images/tuGt1ShDCCMJK51rciaYh8aezY.svg" alt="Partner 5" style="height:30px;" />
+            <img src="public/images/A01KQilKR45cJ9BjDVqLYFnHfA.svg" alt="Partner 6" style="height:30px;" />
+            <img src="public/images/mzO33jOGZ2kFTOb8RDrM7zYHIg.svg" alt="" style="height:30px;" />
+            <img src="public/images/fLfFG04FyCuuwjOnSXhU9AfMuA.svg" alt="" style="height:30px;" />
+            <img src="public/images/w6ur7mCbecnxjPpJRUSb4lTPpY.svg" alt="" style="height:30px;" />
+            <img src="public/images/GFx5Z5si5o4nnsPwySbFwdB8.svg" alt="" style="height:30px;" />
+            <img src="public/images/tuGt1ShDCCMJK51rciaYh8aezY.svg" alt="" style="height:30px;" />
+            <img src="public/images/A01KQilKR45cJ9BjDVqLYFnHfA.svg" alt="" style="height:30px;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="sec" id="about">
+      <div class="c1280" style="text-align:center;">
+        <span class="tag">About us</span>
+        <h3 class="mc-display reveal" style="max-width:925px;margin:20px auto 0;font-size:32px;line-height:38.4px;">
+          Since 2015, we've been delivering trusted home repair and maintenance services with a perfect balance of quality, reliability, and efficiency. For over a decade, our skilled team has provided plumbing, electrical, and AC solutions—ensuring every home stays safe, functional, and comfortable every day.
+        </h3>
+        <div class="about-grid reveal">
+          <img src="public/images/JYa8x0EeBsXnaJqZvSHthSpk0Q.png" alt="Team collaborating" style="height:250px;" />
+          <img src="public/images/coYTQXdMmIuZw6mUAE78efxisZE.png" alt="Outdoor deck repair" style="height:316px;" />
+          <img src="public/images/tUWaihWhSO5vY387bSa08TA.png" alt="Workshop technician" style="height:250px;" />
+          <img src="public/images/ASYAyybGVXm93p6wn4ChnpCgmY.png" alt="Specialists inspecting plans" style="height:316px;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="sec">
+      <div class="c1280 wcu-grid">
+        <div class="wcu-left reveal">
+          <span class="tag">Why Choose Us</span>
+          <h2 class="mc-display h2-mc" style="margin-top:20px;">We are committed to delivering reliable, high-quality services.</h2>
+          <div style="margin-top:32px;">
+            <a href="#contact" class="mc-btn lime">
+              <span class="roll-text"><span class="roll-stack"><span>Get Free Estimate</span><span>Get Free Estimate</span></span></span>
+              <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </a>
+          </div>
+        </div>
+        <div class="wcu-right reveal">
+          <div class="wcu-card" style="z-index:1;">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:216px;">
+              <div class="wcu-icon"><img src="public/images/HmAGIRHlJTZpWzLvMuU9S7Tp02c.svg" alt="" width="24" height="24" /></div>
+              <div><h3 class="mc-display" style="font-size:24px;line-height:28.8px;">Experienced Professionals</h3><p style="margin-top:8px;color:var(--mc-body);font-size:16px;line-height:20.8px;font-weight:500;">Our skilled technicians bring years of hands-on experience to handle every job with precision and care.</p></div>
+            </div>
+            <img class="thumb" src="public/images/zyUnxQrsLOYYc8evyVeVdwJf0I.png" alt="Engineer on site" />
+          </div>
+          <div class="wcu-card" style="z-index:2;">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:216px;">
+              <div class="wcu-icon"><img src="public/images/kdTjDcsGBp9VRh344to0wFk0xo.svg" alt="" width="24" height="24" /></div>
+              <div><h3 class="mc-display" style="font-size:24px;line-height:28.8px;">Fast &amp; Reliable Service</h3><p style="margin-top:8px;color:var(--mc-body);font-size:16px;line-height:20.8px;font-weight:500;">We respond quickly and complete work efficiently without compromising on quality and reliability.</p></div>
+            </div>
+            <img class="thumb" src="public/images/jlAKNg15d0DFVrMDT9fE3l5Cn70.png" alt="Handshake between workers" />
+          </div>
+          <div class="wcu-card" style="z-index:3;">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:216px;">
+              <div class="wcu-icon"><img src="public/images/U9U9iM3Wg3SKbWR7guOI1ddpUl4.svg" alt="" width="24" height="24" /></div>
+              <div><h3 class="mc-display" style="font-size:24px;line-height:28.8px;">Affordable Pricing</h3><p style="margin-top:8px;color:var(--mc-body);font-size:16px;line-height:20.8px;font-weight:500;">Transparent pricing with no hidden costs, ensuring great value for every service.</p></div>
+            </div>
+            <img class="thumb" src="public/images/qInHvL7dDHhYKP3cItnVqTt3dg.png" alt="Technician reading plans" />
+          </div>
+          <div class="wcu-card" style="z-index:4;">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:216px;">
+              <div class="wcu-icon"><img src="public/images/iYsZteT8603X2xstopfDABuNfWQ.svg" alt="" width="24" height="24" /></div>
+              <div><h3 class="mc-display" style="font-size:24px;line-height:28.8px;">Customer Satisfaction</h3><p style="margin-top:8px;color:var(--mc-body);font-size:16px;line-height:20.8px;font-weight:500;">Your satisfaction is our priority—we go the extra mile to exceed expectations.</p></div>
+            </div>
+            <img class="thumb" src="public/images/1aSNsAtdQeSbwyhtbgIZkNy2I.png" alt="Customer care coordinator" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section class="sec">
+      <div class="c1280 who-grid">
+        <div class="video-box reveal" style="width:100%;max-width:605px;height:355px;flex-shrink:0;">
+          <video id="whoVideo" src="public/videos/vIdBWjR0is66Z4pmrQNxF4zjs.mp4" poster="public/images/SU8TTa3ehCXs3gKPBMxrgihGY.png" muted loop playsinline style="width:100%;height:100%;object-fit:cover;cursor:pointer;"></video>
+          <button type="button" class="play-btn" id="whoPlay" aria-label="Play Who We Are video">▶</button>
+        </div>
+        <div class="reveal" style="max-width:605px;">
+          <span class="tag">Who we are</span>
+          <h2 class="mc-display h2-mc" style="margin-top:20px;">Committed to quality home Repair</h2>
+          <p style="margin-top:20px;font-size:20px;line-height:26px;">PlumbFix is a professional home service company dedicated to delivering reliable repair and maintenance solutions for modern households. We specialize in plumbing, AC servicing.</p>
+          <div style="margin-top:32px;">
+            <a href="#contact" class="mc-btn lime">
+              <span class="roll-text"><span class="roll-stack"><span>Get Free Estimate</span><span>Get Free Estimate</span></span></span>
+              <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Carousel -->
+    <section class="services-sec" id="services">
+      <div class="services-band"></div>
+      <div class="c1280" style="position:relative;z-index:2;">
+        <div class="reveal" style="max-width:676px;margin:0 auto;text-align:center;">
+          <span class="tag">Services</span>
+          <h2 class="mc-display h2-mc" style="margin-top:20px;">Complete home services under one roof</h2>
+          <p style="margin-top:16px;font-size:20px;line-height:26px;color:var(--mc-body);">PlumbFix offers a wide range of home maintenance and repair solutions. Our technicians are trained to handle every job, big or small.</p>
+        </div>
+        <div class="carousel-wrap reveal">
+          <button type="button" class="car-arrow prev" id="carPrev" aria-label="Previous service"><img src="public/images/H0slccEiy9ErLLNFcA7CMCyTuFc.svg" alt="" width="18" height="18" /></button>
+          <button type="button" class="car-arrow next" id="carNext" aria-label="Next service"><img src="public/images/gwSrDxzLMotj4JGkpBPLtbyY8sk.svg" alt="" width="18" height="18" /></button>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carTrack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-sec">
+      <div class="c1280">
+        <div class="ben-top reveal">
+          <div><div class="ben-circle"><img src="public/images/czrqwq9kZTmlgkxuUQFSITWz4s.svg" alt="" width="32" height="32" /></div><h3 class="mc-display" style="margin-top:20px;font-size:24px;">Fast Response</h3><p style="margin-top:8px;color:var(--mc-on-dark);line-height:20.8px;">Our technicians respond quickly to service requests, helping resolve plumbing issues before they become bigger problems.</p></div>
+          <div><div class="ben-circle"><img src="public/images/6cwZnPyp2GXeeSIZ6DsMl8Y7WA.svg" alt="" width="32" height="32" /></div><h3 class="mc-display" style="margin-top:20px;font-size:24px;">Experienced Professionals</h3><p style="margin-top:8px;color:var(--mc-on-dark);line-height:20.8px;">Every technician is trained and experienced in handling residential plumbing repairs and installations.</p></div>
+          <div><div class="ben-circle"><img src="public/images/jpkbItVhuTSB43VBEmAZnhG4Xs.svg" alt="" width="32" height="32" /></div><h3 class="mc-display" style="margin-top:20px;font-size:24px;">Transparent Pricing</h3><p style="margin-top:8px;color:var(--mc-on-dark);line-height:20.8px;">Clear service estimates are provided before work begins, ensuring customers understand the cost upfront.</p></div>
+        </div>
+        <div class="ben-bottom">
+          <div class="ben-photos reveal">
+            <img src="public/images/kFkPa3oOInNaR1zLQhivCb3dpGY.png" alt="Smiling field technicians" style="left:0;top:0;" />
+            <img src="public/images/apAgUZaL12XzPHPl3AFiBWzyEf4.png" alt="Senior engineer with tablet" style="left:200px;top:170px;box-shadow:0 20px 50px rgba(0,0,0,.35);" />
+          </div>
+          <div class="reveal" style="max-width:629px;">
+            <span class="tag dark">Why Choose Us</span>
+            <h2 class="mc-display h2-mc" style="color:#fff;margin-top:20px;">PlumbFix focuses on delivering reliable home care.</h2>
+            <p style="margin-top:20px;font-size:20px;line-height:26px;color:var(--mc-on-dark);">PlumbFix is a professional home service company dedicated to delivering reliable repair and maintenance solutions for modern households. We specialize in plumbing.</p>
+            <div style="margin-top:28px;">
+              <a href="#contact" class="mc-btn lime">
+                <span class="roll-text"><span class="roll-stack"><span>Get Free Estimate</span><span>Get Free Estimate</span></span></span>
+                <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </a>
+            </div>
+            <div style="margin-top:28px;display:flex;gap:32px;flex-wrap:wrap;color:var(--mc-on-dark);font-weight:500;">
+              <span>✓ Certified and trained technicians</span>
+              <span>✓ Quality tools and professional</span>
+            </div>
+            <div style="margin-top:32px;background:var(--mc-forest-2);border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+              <div style="min-width:0;flex:1;">
+                <h3 style="font-size:20px;font-weight:500;">Certified Technicians</h3>
+                <p style="margin-top:4px;font-size:17px;color:var(--mc-on-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All technicians are trained and experienced in plumbing, AC repair, electrical work.</p>
+              </div>
+              <img src="public/images/uIF66BAth7lPwaXWtR68YYVCGw.png" alt="Award laurel badge" width="103" height="52" style="flex-shrink:0;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="sec" id="testimonials" style="padding-top:120px;">
+      <div class="c1280">
+        <div class="reveal" style="text-align:center;">
+          <span class="tag">Testimonial</span>
+          <h2 class="mc-display h2-mc" style="margin-top:20px;">What our customers say</h2>
+        </div>
+        <div class="test-featured reveal">
+          <div class="video-box" style="width:100%;max-width:628px;height:440px;flex-shrink:0;">
+            <video id="testVideo" src="public/videos/mi2Fryl2JlzH6jOWMEKj8F1YArQ.mp4" poster="public/images/eKBj5dm2JyFgMYpi6FtE8i5Xw8.png" muted loop playsinline style="width:100%;height:100%;object-fit:cover;cursor:pointer;"></video>
+            <button type="button" class="play-btn" id="testPlay" aria-label="Play customer testimonial video">▶</button>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;min-height:420px;padding:0 12px;">
+            <div>
+              <img src="public/images/w6ur7mCbecnxjPpJRUSb4lTPpY.svg" alt="Maple House" style="height:30px;" />
+              <blockquote class="mc-display" style="margin-top:24px;font-size:32px;line-height:38.4px;color:var(--mc-ink);">“PlumbFix solved my plumbing problem quickly and professionally. The technician arrived on time and completed the repair efficiently.”</blockquote>
+              <p style="margin-top:16px;"><strong style="color:var(--mc-ink);">James Walker</strong> <span style="color:var(--mc-muted);">Maple House</span></p>
+            </div>
+            <div>
+              <div class="mc-display" style="font-size:58px;line-height:1;">100+</div>
+              <p style="font-size:20px;color:var(--mc-muted);">Problem Resolved</p>
+            </div>
+          </div>
+        </div>
+        <div class="test-small-grid">
+          <div class="test-small reveal">
+            <img src="public/images/mzO33jOGZ2kFTOb8RDrM7zYHIg.svg" alt="" style="height:30px;width:auto;object-fit:contain;object-position:left;" />
+            <blockquote class="mc-display" style="margin:20px 0;font-size:24px;line-height:28.8px;">“PlumbFix provided outstanding service when my AC stopped working. The technician was knowledgeable and fixed the issue in no time.”</blockquote>
+            <p><strong>Alex Ferguson</strong> <span style="color:var(--mc-muted);">Homeowner</span></p>
+          </div>
+          <div class="test-small reveal">
+            <img src="public/images/fLfFG04FyCuuwjOnSXhU9AfMuA.svg" alt="" style="height:30px;width:auto;object-fit:contain;object-position:left;" />
+            <blockquote class="mc-display" style="margin:20px 0;font-size:24px;line-height:28.8px;">“I had an urgent electrical issue, and PlumbFix handled it perfectly. Fast response, clear pricing, and very professional service throughout.”</blockquote>
+            <p><strong>Glenn Philips</strong> <span style="color:var(--mc-muted);">Office Manager</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="sec">
+      <div class="c1280">
+        <div class="reveal" style="text-align:center;">
+          <span class="tag">Our team</span>
+          <h2 class="mc-display h2-mc" style="margin-top:20px;">Meet the experts behind our services</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card reveal"><div class="team-photo"><img src="public/images/q7MeucXJFptWDDP5P92O2LtfY.png" alt="Michael Carter" /></div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><div><strong>Michael Carter</strong><p style="font-size:14px;color:var(--mc-muted);">Senior Plumbing Specialist</p></div><a href="https://x.com" style="width:40px;height:40px;border-radius:999px;background:var(--mc-forest);color:#fff;display:grid;place-items:center;">𝕏</a></div></div>
+          <div class="team-card reveal"><div class="team-photo"><img src="public/images/pRIlVBKAte7krNgNluRd8KpU.png" alt="Daniel Foster" /></div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><div><strong>Daniel Foster</strong><p style="font-size:14px;color:var(--mc-muted);">Electrical Technician</p></div><a href="https://x.com" style="width:40px;height:40px;border-radius:999px;background:var(--mc-forest);color:#fff;display:grid;place-items:center;">𝕏</a></div></div>
+          <div class="team-card reveal"><div class="team-photo"><img src="public/images/EWz60MIQaKsGYDafoicl9SDz18M.png" alt="James Walker" /></div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><div><strong>James Walker</strong><p style="font-size:14px;color:var(--mc-muted);">HVAC &amp; AC Expert</p></div><a href="https://x.com" style="width:40px;height:40px;border-radius:999px;background:var(--mc-forest);color:#fff;display:grid;place-items:center;">𝕏</a></div></div>
+          <div class="team-card reveal"><div class="team-photo"><img src="public/images/wo2fdVuUwixHoTz1O6r2Wb04.png" alt="Ethan Brooks" /></div><div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;"><div><strong>Ethan Brooks</strong><p style="font-size:14px;color:var(--mc-muted);">Service Coordinator</p></div><a href="https://x.com" style="width:40px;height:40px;border-radius:999px;background:var(--mc-forest);color:#fff;display:grid;place-items:center;">𝕏</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner -->
+    <section class="sec">
+      <div class="c1280 who-grid">
+        <img src="public/images/AwuBDRDkUhUncUg2uQ9lNb7s9F0.png" alt="PlumbFix Partner Technician" class="reveal" style="width:100%;max-width:589px;height:599px;border-radius:16px;object-fit:cover;flex-shrink:0;" />
+        <div class="reveal" style="max-width:629px;">
+          <span class="tag">Become a Partner</span>
+          <h2 class="mc-display h2-mc" style="margin-top:20px;">Partner with a team that delivers reliable work.</h2>
+          <p style="margin-top:16px;font-size:20px;line-height:26px;color:var(--mc-body);">Join PlumbFix and grow your professional service business with a trusted home services network. We partner with skilled technicians and service providers who want consistent work opportunities and reliable support.</p>
+          <div style="margin-top:20px;display:flex;gap:32px;flex-wrap:wrap;font-weight:500;"><span>✓ Flexible Work Schedule</span><span>✓ Grow Your Business</span></div>
+          <div style="margin-top:28px;">
+            <a href="#contact" class="mc-btn lime">
+              <span class="roll-text"><span class="roll-stack"><span>Get Free Estimate</span><span>Get Free Estimate</span></span></span>
+              <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </a>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid #E6E6E6;">
+            <p style="font-size:20px;font-weight:500;">Apply to Become a Partner</p>
+            <a href="tel:+15550000000" class="mc-display" style="display:block;margin-top:14px;font-size:32px;">📞 (555) 000-0000</a>
+            <a href="mailto:hello@plumbfix.com" class="mc-display" style="display:block;margin-top:10px;font-size:32px;">✉ hello@plumbfix.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" style="padding-bottom:120px;">
+      <div class="c1280">
+        <div class="reveal" style="text-align:center;">
+          <h2 class="mc-display h2-mc">Frequently asked questions</h2>
+          <p style="margin-top:16px;font-size:20px;color:var(--mc-body);">Need More Information? Contact Us Below</p>
+          <div style="margin-top:24px;">
+            <a href="#contact" class="mc-btn lime">
+              <span class="roll-text"><span class="roll-stack"><span>Contact us</span><span>Contact us</span></span></span>
+              <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </a>
+          </div>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="blog-sec" id="blog">
+      <div class="c1280">
+        <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+          <div>
+            <span class="tag dark">Blogs</span>
+            <h2 class="mc-display h2-mc" style="color:#fff;margin-top:16px;">Read articles</h2>
+          </div>
+          <a href="#blog" class="roll-link dark" style="font-size:18px;color:#fff;">
+            <span class="roll-text"><span class="roll-stack"><span>All Blogs</span><span>All Blogs</span></span></span>
+            <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+        <div class="blog-grid reveal">
+          <a href="#blog" class="blog-card-1">
+            <img src="public/images/iZVcxJ31LtRx6ktU9n7dBRIyBCM.png" alt="Faucet over dark green sink" />
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(6,28,18,0) -18%, rgba(6,29,19,0.8) 84%);"></div>
+            <div style="position:absolute;left:30px;bottom:30px;right:30px;">
+              <p style="color:var(--mc-on-dark);font-weight:500;">Mar 25, 2026 <span style="color:var(--mc-lime);">•</span> 2:30 PM</p>
+              <h3 class="mc-display" style="margin-top:10px;max-width:434px;font-size:32px;line-height:38.4px;color:#fff;">How regular AC maintenance can save energy.</h3>
+            </div>
+          </a>
+          <a href="#blog" class="blog-card-2" style="display:block;">
+            <div style="height:339px;border-radius:16px;overflow:hidden;"><img src="public/images/9HhWP992jyykX1ZmKIoDOEJDB0.png" alt="Mint-green interior" /></div>
+            <p style="margin-top:20px;color:var(--mc-on-dark);font-weight:500;">Mar 10, 2026 <span style="color:var(--mc-lime);">•</span> 2:15 PM</p>
+            <h3 class="mc-display" style="margin-top:10px;font-size:32px;line-height:38.4px;color:#fff;">Plumbing problems every homeowner should fix early</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Band -->
+    <section class="cta-band" id="contact">
+      <div class="reveal" style="max-width:699px;">
+        <h2 class="mc-display h2-mc">Reliable plumbing solutions you can trust.</h2>
+        <div style="margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="mailto:hello@plumbfix.com" class="mc-btn dark">
+            <span class="roll-text"><span class="roll-stack"><span>Contact us</span><span>Contact us</span></span></span>
+            <span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+          <a href="tel:+15550000000" class="mc-btn yellow">
+            <span>📞</span>
+            <span class="roll-text"><span class="roll-stack"><span>Request a free Call</span><span>Request a free Call</span></span></span>
+          </a>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;color:var(--mc-ink);font-weight:500;">
+          <span>✓ Skilled and certified technicians</span>
+          <span>✓ Expert tools and skilled professionals</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <img src="public/images/PviIQqeZCQk7PruYq6d23LutIUg.svg" alt="PlumbFix logo" width="150" height="31" />
+        <p style="margin-top:16px;color:var(--mc-muted);line-height:22.4px;">Reliable home repair and maintenance services you can trust. PlumbFix provides professional plumbing, electrical and AC care.</p>
+        <p style="margin-top:24px;color:var(--mc-muted);font-size:14px;">Office</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=350+7+Avenue+SW+Calgary+AB+T2P+3N9+Canada" target="_blank" style="display:block;margin-top:4px;font-weight:500;">350 7 Avenue SW, Calgary, AB T2P 3N9, Canada</a>
+        <a href="tel:+15550000000" style="display:block;margin-top:18px;font-weight:500;">📞 (555) 000-0000</a>
+        <a href="mailto:hello@plumbfix.com" style="display:block;margin-top:10px;font-weight:500;">✉ hello@plumbfix.com</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:48px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+          <div>
+            <h3 class="mc-display" style="font-size:20px;">Our Service</h3>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+              <a href="#services" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Appliance Repair</span><span>Appliance Repair</span></span></span></a>
+              <a href="#services" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Plumbing Services</span><span>Plumbing Services</span></span></span></a>
+              <a href="#services" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Electrical Services</span><span>Electrical Services</span></span></span></a>
+              <a href="#services" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Mechanical Service</span><span>Mechanical Service</span></span></span></a>
+              <a href="#services" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Equipment Services</span><span>Equipment Services</span></span></span></a>
+              <a href="#services" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Interior Services</span><span>Interior Services</span></span></span></a>
+            </div>
+          </div>
+          <div>
+            <h3 class="mc-display" style="font-size:20px;">Quick Links</h3>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+              <a href="#about" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>About Us</span><span>About Us</span></span></span></a>
+              <a href="#testimonials" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Customer Reviews</span><span>Customer Reviews</span></span></span></a>
+              <a href="#blog" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Blog &amp; Resources</span><span>Blog &amp; Resources</span></span></span></a>
+              <a href="#contact" class="roll-link"><span class="roll-text"><span class="roll-stack"><span>Contact Us</span><span>Contact Us</span></span></span></a>
+            </div>
+          </div>
+        </div>
+        <div style="max-width:520px;">
+          <h3 class="mc-display" style="font-size:24px;">Newsletter</h3>
+          <p style="margin-top:8px;color:var(--mc-muted);">Subscribe for helpful home repair tips and updates from our service experts.</p>
+          <form id="newsletterForm" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="newsletterEmail" type="email" placeholder="Enter your email address" required style="flex:1;min-width:220px;height:48px;border:1px solid #E6E6E6;border-radius:10px;padding:0 16px;" />
+            <button type="submit" style="height:48px;background:#0B0B0B;color:#fff;border-radius:10px;padding:12px 14px;font-weight:500;">Subscribe</button>
+          </form>
+          <p id="newsletterMsg" style="margin-top:8px;font-size:14px;font-weight:500;"></p>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1294px;margin:56px auto 0;padding-top:24px;border-top:1px solid #EEEEEE;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;">
+      <p id="copyrightText">© 2026 PlumbFix. All Rights Reserved.</p>
+      <div style="display:flex;gap:24px;"><a href="#contact">Privacy Policy</a><a href="#contact">Terms &amp; Conditions</a></div>
+    </div>
+  </footer>
+
+  <!-- Floating Call Widget -->
+  <div class="call-widget" id="callWidget">
+    <button type="button" class="cw-close" id="cwClose" aria-label="Hide call widget">×</button>
+    <a href="tel:+15550000000" class="cw-pill">
+      <span class="cw-mobile-icon" style="display:none;font-size:20px;">📞</span>
+      <div class="cw-desktop" style="display:flex;align-items:center;gap:10px;">
+        <div style="position:relative;width:40px;height:40px;">
+          <img src="public/images/bZ9rs0cQ2k5hufb7H0rXGTuKys.jpg" alt="Plumber" style="width:40px;height:40px;border-radius:999px;object-fit:cover;" />
+          <span style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:999px;background:#4ADE80;border:2px solid #fff;"></span>
+        </div>
+        <div style="line-height:1.15;">
+          <div style="font-size:14px;color:#111;">Call a plumber</div>
+          <div style="font-size:13px;color:rgba(17,17,17,.7);">Online 24/7</div>
+        </div>
+      </div>
+      <div class="cw-desktop" style="position:relative;width:40px;height:40px;display:grid;place-items:center;">
+        <span class="cw-pulse"></span>
+        <span style="position:relative;z-index:1;width:40px;height:40px;border-radius:999px;background:#2078E8;color:#fff;display:grid;place-items:center;">📞</span>
+      </div>
+    </a>
+  </div>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nav.classList.toggle('white', window.scrollY > 80), { passive: true });
+    document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    function bindVideo(vidId, btnId) {
+      const v = document.getElementById(vidId), b = document.getElementById(btnId);
+      const toggle = () => { if (v.paused) { v.play(); b.style.display = 'none'; } else { v.pause(); b.style.display = 'grid'; } };
+      b.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    }
+    bindVideo('whoVideo', 'whoPlay');
+    bindVideo('testVideo', 'testPlay');
+
+    const serviceCards = [
+      { title: 'Plumbing Services', text: 'Pipe leaks, drain blockage, faucet installation, bathroom fittings, and water pump repair.', img: 'public/images/kbsKFxo4SwhiiE5KOqw5Ivjngyk.png' },
+      { title: 'Electrical Services', text: 'Switch repair, wiring issues, lighting installation, circuit repair, and electrical maintenance.', img: 'public/images/0LjCDGxV6lKQoUNM9U91vHNiw.png' },
+      { title: 'Mechanical Service', text: 'Professional repair and maintenance for machinery and equipment, ensuring smooth performance.', img: 'public/images/KYEq9jwYYqiHGuyn1J6osDQGOCE.png' },
+      { title: 'Equipment Services', text: 'Reliable servicing and maintenance for construction equipment to keep projects efficiently and safely.', img: 'public/images/RblzMCnphGZ8YrKVPpKqHr7dR4.png' },
+      { title: 'Appliance Repair', text: 'Repairs for washers, dryers, dishwashers, ovens and fridges, done right the first visit.', img: 'public/images/OVxSFc9dRG2PzQj8egmLAAtnHYk.png' },
+    ];
+    const track = document.getElementById('carTrack');
+    [...serviceCards, ...serviceCards, ...serviceCards].forEach((c) => {
+      track.insertAdjacentHTML('beforeend', `<article class="srv-card"><img src="${c.img}" alt="${c.title}" /><div style="padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;"><div><span style="display:block;width:16px;height:2px;background:#061D13;"></span><h3 class="mc-display" style="margin-top:12px;font-size:32px;line-height:38.4px;">${c.title}</h3><p style="margin-top:8px;color:#3E3E3E;line-height:20.8px;font-weight:500;">${c.text}</p></div><a href="#contact" class="roll-link" style="padding-top:16px;"><span class="roll-text"><span class="roll-stack"><span>Get Service</span><span>Get Service</span></span></span><span class="mc-circle"><svg class="orig" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="clone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div></article>`);
+    });
+    let carIdx = serviceCards.length;
+    const updateCar = () => { const step = window.innerWidth < 810 ? track.children[0].getBoundingClientRect().width + 24 : 435; track.style.transform = `translateX(${-carIdx * step}px)`; };
+    updateCar();
+    document.getElementById('carPrev').addEventListener('click', () => { carIdx = carIdx <= 0 ? serviceCards.length * 2 - 1 : carIdx - 1; updateCar(); });
+    document.getElementById('carNext').addEventListener('click', () => { carIdx = carIdx >= serviceCards.length * 2 ? serviceCards.length : carIdx + 1; updateCar(); });
+    window.addEventListener('resize', updateCar);
+
+    const faqs = [
+      { q: 'How can I easily book a plumbing, AC, or home maintenance service online?', a: "Tap 'Book a plumber' or 'Get Free Estimate', pick the service and a time that suits you, and we'll confirm your booking by phone or email within the hour." },
+      { q: 'How quickly can a PlumbFix technician arrive at my home after booking?', a: 'Most visits are same-day. For emergencies we aim to have a technician at your door within 60 minutes.' },
+      { q: 'Do you provide emergency repair services for urgent plumbing or electrical problems?', a: 'Yes. Our emergency line is open 24/7 for burst pipes, major leaks, no hot water and urgent electrical faults.' },
+      { q: 'Do I need to provide any tools or materials?', a: "No. Our technicians arrive with the tools and common parts needed for most jobs. If a special part is required, we'll source it and agree the price with you first." },
+      { q: 'Which areas or locations do you currently provide home repair services in?', a: 'We cover the city and surrounding suburbs. Call us or check with our team to confirm your address is in our service area.' },
+      { q: 'How long does a typical plumbing or home repair service usually take?', a: 'Most repairs take 1-2 hours. Larger jobs like repipes or installations are scheduled in advance with a clear time estimate.' },
+    ];
+    const faqList = document.getElementById('faqList');
+    faqs.forEach((f, i) => {
+      faqList.insertAdjacentHTML('beforeend', `<div class="faq-item ${i===0?'open':''}"><button type="button" class="faq-q"><span>${f.q}</span><span class="faq-plus"><span style="width:12px;height:2px;"></span><span class="v" style="width:2px;height:12px;"></span></span></button><div class="faq-ans"><div><p style="padding-top:16px;font-size:18px;line-height:23.4px;color:#505050;">${f.a}</p></div></div></div>`);
+    });
+    faqList.querySelectorAll('.faq-q').forEach((btn, idx) => btn.addEventListener('click', () => {
+      faqList.querySelectorAll('.faq-item').forEach((item, i) => item.classList.toggle('open', i === idx ? !item.classList.contains('open') : false));
+    }));
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('newsletterEmail').value.trim();
+      const msg = document.getElementById('newsletterMsg');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { msg.style.color = '#dc2626'; msg.textContent = 'Please enter a valid email address.'; return; }
+      msg.style.color = '#061D13'; msg.textContent = "Thanks! You're subscribed."; document.getElementById('newsletterEmail').value = '';
+    });
+
+    if (sessionStorage.getItem('pf_cw_hide') === '1') document.getElementById('callWidget').style.display = 'none';
+    document.getElementById('cwClose').addEventListener('click', () => { sessionStorage.setItem('pf_cw_hide', '1'); document.getElementById('callWidget').style.display = 'none'; });
+    document.getElementById('copyrightText').textContent = `© ${new Date().getFullYear()} PlumbFix. All Rights Reserved.`;
+  </script>
+</body>
+</html>
